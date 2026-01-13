@@ -131,7 +131,7 @@ Generates a JWT-signed Sigma embed URL.
 
 ## Additional Resources
 
-- [Sigma Computing Embed API Documentation](https://developer.sigmacomputing.com/docs)
+- [Sigma Computing Embed API Documentation](https://help.sigmacomputing.com/docs/create-an-embed-api-with-json-web-tokens)
 - [JWT.io - JWT Introduction](https://jwt.io/introduction)
 - [PyJWT Documentation](https://pyjwt.readthedocs.io/)
 
