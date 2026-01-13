@@ -16,6 +16,7 @@ def get_url(
     key: str,
     account_type: str,
     user_attr: Optional[Dict[str, str]] = None,
+    token_expiry_hours: int = 1,
 ) -> str:
     """Generate embed URL using JWT authentication.
 
@@ -27,6 +28,7 @@ def get_url(
         key: Sigma embed secret key
         account_type: User account type
         user_attr: Optional custom user attributes
+        token_expiry_hours: Token expiration time in hours
 
     Returns:
         The signed JWT embed URL
@@ -37,7 +39,7 @@ def get_url(
         "iss": client,  # Issuer (client_id)
         "jti": str(uuid4()),  # JWT ID (unique token identifier)
         "iat": int(now.timestamp()),  # Issued at (Unix timestamp)
-        "exp": int((now + timedelta(hours=1)).timestamp()),  # Expiration time
+        "exp": int((now + timedelta(hours=token_expiry_hours)).timestamp()),  # Expiration time
         "sub": user_email,  # Subject (user email)
         "teams": [user_team],  # User teams
         "account_type": account_type,  # Account type

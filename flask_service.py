@@ -10,7 +10,6 @@ Then test with:
     curl "http://localhost:5000/embed?user_email=user@example.com&team=Engineering"
 """
 
-import json
 from os import getenv
 
 from dotenv import load_dotenv
@@ -27,6 +26,7 @@ app = Flask(__name__)
 SIGMA_CLIENT_ID = getenv("SIGMA_EMBED_CLIENT_ID")
 SIGMA_EMBED_KEY = getenv("SIGMA_EMBED_KEY")
 SIGMA_EMBED_PATH = getenv("SIGMA_EMBED_PATH")
+SIGMA_TOKEN_EXPIRY_HOURS = int(getenv("SIGMA_TOKEN_EXPIRY_HOURS", "1"))
 
 
 @app.route("/health", methods=["GET"])
@@ -70,6 +70,7 @@ def get_embed_url():
             key=SIGMA_EMBED_KEY,
             account_type=account_type,
             user_attr=user_attr if user_attr else None,
+            token_expiry_hours=SIGMA_TOKEN_EXPIRY_HOURS,
         )
 
         return jsonify({"url": embed_url})
