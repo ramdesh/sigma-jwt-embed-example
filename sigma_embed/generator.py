@@ -10,10 +10,10 @@ import jwt
 
 def get_url(
     client: str,
+    key: str,
+    path: str,
     user_email: str,
     user_team: str,
-    path: str,
-    key: str,
     account_type: str,
     user_attr: Optional[Dict[str, str]] = None,
     token_expiry_hours: int = 1,
@@ -22,10 +22,10 @@ def get_url(
 
     Args:
         client: Sigma embed client ID
+        key: Sigma embed secret key
+        path: Sigma embed endpoint URL
         user_email: Email
         user_team: User's team assignment
-        path: Sigma embed endpoint URL
-        key: Sigma embed secret key
         account_type: User account type
         user_attr: Optional custom user attributes
         token_expiry_hours: Token expiration time in hours
