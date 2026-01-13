@@ -107,28 +107,6 @@ Run the test suite:
 pytest tests/
 ```
 
-## API Reference
-
-### `get_url(**kwargs)`
-
-Generates a JWT-signed Sigma embed URL.
-
-**Parameters:**
-- `client` (str): Sigma embed client ID
-- `user_email` (str): Unique external user identifier
-- `user_team` (str): User's team assignment
-- `path` (str): Sigma embed endpoint URL
-- `key` (str): Sigma embed secret key
-- `account_type` (str): User account type (default: "viewer")
-- `user_attr` (dict, optional): Custom user attributes for filtering
-
-**Returns:**
-- `str`: A complete embed URL with signed JWT
-
-**Raises:**
-- `ValueError`: If required parameters are missing
-
-
 ## Additional Resources
 
 - [Sigma Computing Embed API Documentation](https://help.sigmacomputing.com/docs/create-an-embed-api-with-json-web-tokens)
